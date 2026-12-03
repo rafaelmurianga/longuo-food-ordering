@@ -1,0 +1,3 @@
+<?php
+require_once __DIR__.'/db.php';session_start();if(empty($_SESSION['longuo_admin'])){header('Location: admin.php');exit;}if($_SERVER['REQUEST_METHOD']!=='POST'){header('Location: admin.php');exit;}if(!hash_equals((string)($_SESSION['admin_token']??''),(string)($_POST['token']??''))){http_response_code(400);exit('Invalid session token.');}$id=filter_var($_POST['product_id']??null,FILTER_VALIDATE_INT);$available=filter_var($_POST['available']??null,FILTER_VALIDATE_INT);if($id&&in_array($available,[0,1],true)){$s=$conn->prepare('UPDATE products SET is_available=? WHERE id=?');$s->bind_param('ii',$available,$id);$s->execute();$s->close();}header('Location: admin.php#menu-management');exit;
+?>
